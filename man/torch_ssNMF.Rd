@@ -39,8 +39,7 @@ List containing the factorized matrices A and S
 Perform Sparse Subspace Non-negative Matrix Factorization using PyTorch
 }
 \examples{
-np <- import("numpy")
-reticulate::use_condaenv("SSLAR-env")
+np <- reticulate::import("numpy")
 # Example data
 l <- as.integer(100)
 h <- as.integer(50)

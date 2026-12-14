@@ -1,9 +1,9 @@
-Package: SSLAR
-Title: SSLAR (Spatial Single-cell Labeling and Annotation using Reference)
+Package: KGLAR
+Title: Spatial Transcriptomics Deconvolution with Knowledge-Guided NMF and Least Angle Regression
 Version: 0.9
 Authors@R: 
     person("Feixiang", "Wang", , "wfxcode@163.com", role = c("aut", "cre","com"))
-Description: The SSLAR performs spatial single-cell labeling and annotation using a reference dataset. It integrates single-cell RNA sequencing (scRNA-seq) data with spatial transcriptomics (ST) data to infer cell type proportions in each spatial location (spot).
+Description: KGLAR performs spatial single-cell labeling and annotation using a reference dataset. It integrates single-cell RNA sequencing (scRNA-seq) data with spatial transcriptomics (ST) data to infer cell type proportions in each spatial location (spot).
 License: GPL-3
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)

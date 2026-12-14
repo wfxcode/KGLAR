@@ -7,8 +7,8 @@
 # * https://testthat.r-lib.org/articles/special-files.html
 
 library(testthat)
-library(SSLAR)
+library(KGLAR)
 
-test_check("SSLAR")
+test_check("KGLAR")
 
 

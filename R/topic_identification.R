@@ -121,10 +121,10 @@ topic_identification <- function(se_sc,
     nmf_mod <- torch_ssNMF(X = count_mtrx, k = k, A = W, S = H, Y = H, N = as.integer(numiters), lam = as.numeric(lam), mult = TRUE)
     s_W <- nmf_mod$A
     rownames(s_W) <- rownames(W)
-    # write.table(s_W, file = "SSLAR_left.csv", sep = ",")
+    # write.table(s_W, file = "KGLAR_left.csv", sep = ",")
     s_H <- nmf_mod$S
     colnames(s_H) <- colnames(H)
-    # write.table(s_H, file = "SSLAR_right.csv", sep = ",")
+    # write.table(s_H, file = "KGLAR_right.csv", sep = ",")
     nmf_mod <- NMF::nmfModel(W = s_W, H = s_H)
   }
 

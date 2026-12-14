@@ -13,8 +13,7 @@
 #' @export
 #'
 #' @examples
-#' np <- import("numpy")
-#' reticulate::use_condaenv("SSLAR-env")
+#' np <- reticulate::import("numpy")
 #' # Example data
 #' l <- as.integer(100)
 #' h <- as.integer(50)
@@ -97,7 +96,6 @@ torch_ssNMF <- function(X, k, Y = NULL, A = NULL, S = NULL, N = 100, lam = 100, 
 # 示例用法
 # if (interactive()) {
 #   np <- import("numpy")
-#   reticulate::use_condaenv("SSLAR-env")
 #   # 示例数据
 #   l = as.integer(100)
 #   h = as.integer(50)

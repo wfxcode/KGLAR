@@ -24,8 +24,10 @@ installPython(
 None
 }
 \description{
-This function ensures that the required Python environment and packages are installed.
+Creates the KGLAR-env Conda environment and installs the required Python packages.
 }
 \examples{
+\dontrun{
 installPython()
+}
 }

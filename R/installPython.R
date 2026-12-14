@@ -1,6 +1,6 @@
 #' Install Python and necessary packages using Miniconda
 #'
-#' This function ensures that the required Python environment and packages are installed.
+#' Creates the KGLAR-env Conda environment and installs the required Python packages.
 #'
 #' @param conda Path to the Conda executable or "auto" to automatically detect it.
 #' @param python.version Version of Python to install (default is "3.8").
@@ -11,7 +11,9 @@
 #' @export
 #'
 #' @examples
+#' \dontrun{
 #' installPython()
+#' }
 installPython <- function(
     conda = "auto",
     python.version = "3.8",
@@ -21,7 +23,7 @@ installPython <- function(
   suppressMessages(require(reticulate))
 
   # Check if Conda is available
-  if (!.isConda()) {
+  if (!.isConda(conda)) {
     if (!install.conda) {
       stop("No miniconda detected, but 'install.conda' is FALSE. Please, set ",
            "'install.conda = TRUE' to install miniconda." )
@@ -46,8 +48,8 @@ installPython <- function(
   }
 
   # Get the path to the Conda binary
-  dirConda <- reticulate::conda_binary("auto")
-  message("\n=== Creating SSLAR-env environment")
+  dirConda <- reticulate::conda_binary(conda)
+  message("\n=== Creating KGLAR-env environment")
 
 
   # Custom Python version
@@ -62,8 +64,9 @@ installPython <- function(
   # Create the Conda environment
   status2 <- tryCatch(
     reticulate::conda_create(
-      envname = "SSLAR-env",
-      packages = paste0("python==", python.version)
+      envname = "KGLAR-env",
+      packages = paste0("python==", python.version),
+      conda = dirConda
     ),
     error = function(e) {
       return(TRUE)
@@ -77,13 +80,13 @@ installPython <- function(
       call. = FALSE
     )
   }
-  # Install TensorFlow in the environment
+  # Install the Python dependencies
 
-  message("\n=== Installing ssNMF in SSLAR-env environment")
+  message("\n=== Installing ssNMF in KGLAR-env environment")
   status3 <- tryCatch(
     reticulate::py_install("ssNMF",
                            conda = dirConda,
-                           envname = "SSLAR-env",
+                           envname = "KGLAR-env",
                            pip = TRUE),
     error = function(e) {
       return(TRUE)
@@ -97,11 +100,11 @@ installPython <- function(
     )
   }
 
-  message("\n=== Installing torch in SSLAR-env environment")
+  message("\n=== Installing torch in KGLAR-env environment")
   status4 <- tryCatch(
     reticulate::py_install("torch",
                            conda = dirConda,
-                           envname = "SSLAR-env",
+                           envname = "KGLAR-env",
                            pip = TRUE),
     error = function(e) {
       return(TRUE)
@@ -122,9 +125,9 @@ installPython <- function(
 
 
 # Check if Conda is available
-.isConda <- function() {
+.isConda <- function(conda = "auto") {
   conda <- tryCatch(
-    reticulate::conda_binary("auto"), error = function(e) NULL
+    reticulate::conda_binary(conda), error = function(e) NULL
   )
   !is.null(conda)
 }
@@ -138,10 +141,10 @@ installPython <- function(
 }
 
 .onLoad <- function(libname, pkgname) {
-  if (.isConda()) {
-    tryCatch(
-      expr = reticulate::use_condaenv("SSLAR-env", required = TRUE),
-      error = function(e) NULL
-    )
-  }
+  tryCatch({
+    envs <- reticulate::conda_list()
+    env <- intersect(c("KGLAR-env", "SSLAR-env"), envs$name)
+    # Reuse the legacy environment if KGLAR-env has not been created.
+    if (length(env)) reticulate::use_condaenv(env[[1L]], required = FALSE)
+  }, error = function(e) NULL)
 }
